@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "desktraverse": {
+      "type": "http",
+      "url": "https://mcp.lbdigitalworks.pl/mcp"
+    }
+  }
+}
