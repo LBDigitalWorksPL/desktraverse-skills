@@ -60,7 +60,9 @@ To teach the user where something is, use `show_on_screen` (Windows): a circle, 
 
 ## Stop and ask
 
-Before a step that sends, submits, pays, deletes or publishes something (Send, Pay, Delete, Publish, OK on a warning), set `confirm` on that step to a short description in the user's language, such as `"click Send in Outlook"` or `"kliknąć Wyślij w Outlooku"`; the countdown and the bar show it to the user. The computer shows a countdown (`confirm_seconds`, default 4) with Cancel, and the step runs only if the user lets it. Also say in the chat what is about to happen. If the user cancels, do not try again unless they ask.
+Before a step that sends, submits, pays, deletes or publishes something (Send, Pay, Delete, Publish, OK on a warning), set `confirm` on that step to a short question in the user's language, such as `"Click Send in Outlook"` or `"Kliknąć Wyślij w Outlooku"`. The computer asks the user, and the step runs only if they click Do it (Wykonaj) within `confirm_seconds` (default 20, 5 to 60); if time runs out or they cancel, the step is skipped. Buttons named like Send, Pay, Buy, Order, Delete, Publish, Submit or Transfer are asked about automatically even without `confirm`, so always say in the chat what is about to happen and that the user needs to click Do it on the computer. If the user cancels or does not answer, do not try again unless they ask.
+
+If the computer refuses a window or app because it is not in `allowedApps`, the user has limited which apps DeskTraverse may see and control. Tell them; only they can change the list, on the computer or on the DeskTraverse website.
 
 Pause and ask in the chat instead of acting when you would:
 
@@ -72,4 +74,4 @@ If the same click fails twice, stop, describe what you see and ask, rather than 
 
 ## Finish
 
-Take a final screenshot, describe the result in one or two sentences and say what, if anything, the user still needs to do. Screen actions are not recorded for undo, so mention what to change back if needed.
+Take a final screenshot, describe the result in one or two sentences and say what, if anything, the user still needs to do. Screen actions cannot be undone with undo_session_changes, so mention what to change back if needed. Each screen session is recorded on the computer (actions and screenshots, with an index.html to replay them; `get_config` shows the folder), so the user can review what was done.
