@@ -6,19 +6,30 @@
   },
   "metadata": {
     "description": "Skills and the DeskTraverse connector for working on your own computer from Claude.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "desktraverse",
       "source": "./plugins/desktraverse",
       "description": "Work on your own Windows, macOS or Linux computer from Claude: files, Excel and PDF reports, health checks, tidying folders, screen control and servers over SSH.",
-      "version": "1.0.0",
-      "author": { "name": "LB Digital Works" },
+      "version": "1.1.0",
+      "author": {
+        "name": "LB Digital Works"
+      },
       "homepage": "https://mcp.lbdigitalworks.pl/download",
       "repository": "https://github.com/LBDigitalWorksPL/desktraverse-skills",
       "license": "MIT",
-      "keywords": ["computer", "files", "excel", "pdf", "powershell", "ssh", "automation", "mcp"],
+      "keywords": [
+        "computer",
+        "files",
+        "excel",
+        "pdf",
+        "powershell",
+        "ssh",
+        "automation",
+        "mcp"
+      ],
       "category": "productivity"
     }
   ]

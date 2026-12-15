@@ -1,6 +1,6 @@
 {
   "name": "desktraverse",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Work on your own Windows, macOS or Linux computer from Claude: files, Excel and PDF reports, health checks, tidying folders, screen control and servers over SSH.",
   "author": {
     "name": "LB Digital Works",
@@ -10,5 +10,14 @@
   "homepage": "https://mcp.lbdigitalworks.pl/download",
   "repository": "https://github.com/LBDigitalWorksPL/desktraverse-skills",
   "license": "MIT",
-  "keywords": ["computer", "files", "excel", "pdf", "powershell", "ssh", "automation", "mcp"]
+  "keywords": [
+    "computer",
+    "files",
+    "excel",
+    "pdf",
+    "powershell",
+    "ssh",
+    "automation",
+    "mcp"
+  ]
 }

@@ -30,7 +30,8 @@ DeskTraverse connects this chat to a computer the user owns. A small agent runs 
 | Give the user a file from the computer | `share_file` (a download link valid for 15 minutes and 5 downloads) |
 | Put a file from the chat or the web onto the computer | `save_attachment` (ChatGPT attachments) or `save_url_to_file` |
 | Open a file, folder, program or website for the user | `open_item` |
-| See the screen or use apps that have no files or command line | `screenshot` and `computer_control` (see the screen-automation skill) |
+| See the screen or use apps that have no files or command line | `screenshot` and `computer_control`, several actions at once with `steps` (see the screen-automation skill) |
+| Show the user where something is on their screen | `show_on_screen` (Windows) |
 | Windows list, clipboard, a desktop notification | `list_windows`, `clipboard`, `notify` |
 
 Prefer files and commands over clicking on the screen: they are faster, exact and leave a record. Use the screen only for programs that cannot be reached any other way.
