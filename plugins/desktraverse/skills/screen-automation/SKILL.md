@@ -21,8 +21,20 @@ The user can keep using the computer while you work if you work in one window in
 2. `window_elements` lists its buttons, fields, checkboxes, tabs and menu items with an element path, their values and what can be done with them.
 3. Act by element in `computer_control`: `press`, `set_text` (replaces the field's text), `toggle`, `select`, `expand`, `collapse`. This is the most reliable way and needs no coordinates. Paths change when the window changes, so list again after an action that changes it.
 4. Clicks, scrolling, typing and single keys (Enter, Tab, arrows) also work in the background with coordinates from the window screenshot. Key combinations such as Ctrl+S, `move` and `drag` do not: use the matching button or menu item, or switch to the foreground.
+5. `window_elements` with `window` also makes that window the target of later `type` and `key` steps, without a screenshot first.
 
-Use the foreground (real mouse and keyboard) only when the background does not work in that app, for example apps that draw everything themselves or need a key combination you cannot replace with a button: take a full screenshot with `foreground_for` set to the app's name. On Windows, mouse and keyboard steps are refused without it, and with it the bar at the top tells the user that this app needs DeskTraverse in front. Say so in the chat too, and go back to the background (a screenshot with `window`) as soon as you can.
+### Read the result, not just "Done"
+
+After background steps DeskTraverse checks whether anything changed in the window. When nothing did, the result starts with **"Not confirmed"** instead of "Done". Treat that as "it probably did not work": do not repeat the same step blindly. Check with `window_elements` (values and texts are reliable) or a new window screenshot, and switch to an element action (`press`, `set_text`) if a click or typing was ignored.
+
+### What to expect from some apps
+
+- **A dialog is open** (sign-in, "Save as", a warning): a window screenshot then shows the dialog instead of the main window and says so, and your clicks go to the dialog. Deal with it first, or ask the user (never type passwords).
+- **Store apps** (Calculator, Settings, Photos): background clicks on buttons are pressed through UI Automation; if there is no button at that point, the step fails and says so. Element actions work best.
+- **Chrome, Edge and Electron apps** (VS Code, Slack, Docker Desktop): `window_elements` lists the page's controls and texts; prefer them over pixels, because the window picture of these apps can lag behind. Clicks on buttons and links work even while the window is completely covered by other windows. Typing, `set_text` and scrolling are refused while it is completely covered, because the app would only run them later, all at once; ask the user to leave part of the window visible, or use the foreground.
+- **`open_item` says no app is set to open a file:** Windows has no program for that kind of file. Ask the user which program to use, and open that program with the file instead.
+
+Use the foreground (real mouse and keyboard) only when the background does not work in that app, for example apps that draw everything themselves or need a key combination you cannot replace with a button: take a full screenshot with `foreground_for` set to the app's name. On Windows, mouse and keyboard steps are refused without it, and with it the bar at the top tells the user that this app needs DeskTraverse in front. The foreground use lasts across later screenshots until the user clicks Stop, you take a screenshot with `window` (back to the background), or 10 minutes pass without a step. Say so in the chat too, and go back to the background as soon as you can.
 
 ## The loop: look, act, check
 
@@ -48,7 +60,7 @@ Coordinates always refer to the latest screenshot; after scrolling or a window m
 
 ## The user can take over
 
-In the foreground mode on Windows, a pulsing frame around the screen and a bar at the top show that DeskTraverse is in control (in the background mode, a small bar in the corner). If the user presses Esc (foreground only) or clicks Stop, the remaining steps are skipped and the result says so. Then stop and ask in the chat how to continue; do not use the mouse or keyboard again until the user says so. The user may also move the mouse or type while you work without stopping you, so if the screen does not look as expected, take a new screenshot before the next step.
+In the foreground mode on Windows, a pulsing frame around the screen and a bar at the top show that DeskTraverse is in control (in the background mode, a small bar in the corner). If the user presses Esc (foreground only) or clicks Stop, the remaining steps are skipped and the result says so. Stop also ends every program started in this session with `start_process` or `run_code` (a script that drives the screen must not keep going). Then stop and ask in the chat how to continue; do not use the mouse or keyboard again, and do not restart those programs, until the user says so. The user may also move the mouse or type while you work without stopping you, so if the screen does not look as expected, take a new screenshot before the next step.
 
 ## Showing instead of doing
 
