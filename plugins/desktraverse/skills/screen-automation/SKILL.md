@@ -17,12 +17,12 @@ Screen control is the slowest and least exact way to do something. Use it when t
 
 The user can keep using the computer while you work if you work in one window in the background:
 
-1. `screenshot` with `window` (part of the title or program name, e.g. `"Notatnik"`, `"Excel"`) captures just that window, even behind other windows.
+1. If the app is not open yet, `open_item` with `background: true` opens it without coming to the front. Then `screenshot` with `window` (part of the title or program name, e.g. `"Notatnik"`, `"Excel"`) captures just that window, even behind other windows.
 2. `window_elements` lists its buttons, fields, checkboxes, tabs and menu items with an element path, their values and what can be done with them.
 3. Act by element in `computer_control`: `press`, `set_text` (replaces the field's text), `toggle`, `select`, `expand`, `collapse`. This is the most reliable way and needs no coordinates. Paths change when the window changes, so list again after an action that changes it.
 4. Clicks, scrolling, typing and single keys (Enter, Tab, arrows) also work in the background with coordinates from the window screenshot. Key combinations such as Ctrl+S, `move` and `drag` do not: use the matching button or menu item, or switch to the foreground.
 
-Use the foreground mode (a screenshot without `window`, real mouse and keyboard) only when the background does not work in that app, for example apps that draw everything themselves, and tell the user that you will be using the mouse and keyboard for a moment.
+Use the foreground (real mouse and keyboard) only when the background does not work in that app, for example apps that draw everything themselves or need a key combination you cannot replace with a button: take a full screenshot with `foreground_for` set to the app's name. On Windows, mouse and keyboard steps are refused without it, and with it the bar at the top tells the user that this app needs DeskTraverse in front. Say so in the chat too, and go back to the background (a screenshot with `window`) as soon as you can.
 
 ## The loop: look, act, check
 
