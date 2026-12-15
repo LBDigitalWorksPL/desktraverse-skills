@@ -37,7 +37,7 @@ Coordinates always refer to the latest screenshot; after scrolling or a window m
 
 ## The user can take over
 
-On Windows a bar at the top of the screen shows that DeskTraverse is in control. If the user moves the mouse, presses a key or clicks Stop, the remaining steps are skipped and the result says so. Then stop: take a new screenshot, and if the user is working, ask in the chat before you continue. After Stop, do not continue until the user says so.
+On Windows a pulsing frame around the screen and a bar at the top show that DeskTraverse is in control. If the user presses Esc or clicks Stop, the remaining steps are skipped and the result says so. Then stop and ask in the chat how to continue; do not use the mouse or keyboard again until the user says so. The user may also move the mouse or type while you work without stopping you, so if the screen does not look as expected, take a new screenshot before the next step.
 
 ## Showing instead of doing
 
