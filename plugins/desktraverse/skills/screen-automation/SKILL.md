@@ -60,7 +60,7 @@ To teach the user where something is, use `show_on_screen` (Windows): a circle, 
 
 ## Stop and ask
 
-Before a step that sends, submits, pays, deletes or publishes something (Send, Pay, Delete, Publish, OK on a warning), set `confirm` on that step to a short description such as `"click Send in Outlook"`. The computer shows a countdown (`confirm_seconds`, default 4) with Cancel, and the step runs only if the user lets it. Also say in the chat what is about to happen. If the user cancels, do not try again unless they ask.
+Before a step that sends, submits, pays, deletes or publishes something (Send, Pay, Delete, Publish, OK on a warning), set `confirm` on that step to a short description in the user's language, such as `"click Send in Outlook"` or `"kliknąć Wyślij w Outlooku"`; the countdown and the bar show it to the user. The computer shows a countdown (`confirm_seconds`, default 4) with Cancel, and the step runs only if the user lets it. Also say in the chat what is about to happen. If the user cancels, do not try again unless they ask.
 
 Pause and ask in the chat instead of acting when you would:
 
