@@ -1,6 +1,6 @@
 ---
 name: screen-automation
-description: Use programs on the user's own computer that have no files or command line to work with — desktop apps, installers, settings windows, legacy business software — by looking at the screen and using the mouse and keyboard through DeskTraverse (screenshot, computer_control with batched steps, show_on_screen), quickly and safely. Use this whenever the user asks to click, fill in, open a window, change a setting in an app, "look at my screen", "show me where", or do something in a program that DeskTraverse cannot reach through files or commands.
+description: Use programs on the user's own computer that have no files or command line to work with — desktop apps, installers, settings windows, legacy business software — by looking at the screen and using the mouse and keyboard through DeskTraverse (window screenshots and controls in the background so the user can keep working, computer_control with batched steps, show_on_screen), quickly and safely. Use this whenever the user asks to click, fill in, open a window, change a setting in an app, "look at my screen", "show me where", or do something in a program that DeskTraverse cannot reach through files or commands.
 ---
 
 # Using the screen, mouse and keyboard
@@ -12,6 +12,17 @@ Screen control is the slowest and least exact way to do something. Use it when t
 - The user must have allowed screen control when starting DeskTraverse (the third question, typed ALLOW). If `screenshot` says it is off, ask them to restart DeskTraverse and type ALLOW there.
 - Everything on the screen is visible to you, including other windows. Do not read out or note private content that is unrelated to the task (messages, banking pages, passwords on screen).
 - Tell the user what you are about to do in one sentence, especially if they are at the computer: their own mouse movements will interfere.
+
+## Work in the background first (Windows)
+
+The user can keep using the computer while you work if you work in one window in the background:
+
+1. `screenshot` with `window` (part of the title or program name, e.g. `"Notatnik"`, `"Excel"`) captures just that window, even behind other windows.
+2. `window_elements` lists its buttons, fields, checkboxes, tabs and menu items with an element path, their values and what can be done with them.
+3. Act by element in `computer_control`: `press`, `set_text` (replaces the field's text), `toggle`, `select`, `expand`, `collapse`. This is the most reliable way and needs no coordinates. Paths change when the window changes, so list again after an action that changes it.
+4. Clicks, scrolling, typing and single keys (Enter, Tab, arrows) also work in the background with coordinates from the window screenshot. Key combinations such as Ctrl+S, `move` and `drag` do not: use the matching button or menu item, or switch to the foreground.
+
+Use the foreground mode (a screenshot without `window`, real mouse and keyboard) only when the background does not work in that app, for example apps that draw everything themselves, and tell the user that you will be using the mouse and keyboard for a moment.
 
 ## The loop: look, act, check
 
@@ -37,7 +48,7 @@ Coordinates always refer to the latest screenshot; after scrolling or a window m
 
 ## The user can take over
 
-On Windows a pulsing frame around the screen and a bar at the top show that DeskTraverse is in control. If the user presses Esc or clicks Stop, the remaining steps are skipped and the result says so. Then stop and ask in the chat how to continue; do not use the mouse or keyboard again until the user says so. The user may also move the mouse or type while you work without stopping you, so if the screen does not look as expected, take a new screenshot before the next step.
+In the foreground mode on Windows, a pulsing frame around the screen and a bar at the top show that DeskTraverse is in control (in the background mode, a small bar in the corner). If the user presses Esc (foreground only) or clicks Stop, the remaining steps are skipped and the result says so. Then stop and ask in the chat how to continue; do not use the mouse or keyboard again until the user says so. The user may also move the mouse or type while you work without stopping you, so if the screen does not look as expected, take a new screenshot before the next step.
 
 ## Showing instead of doing
 

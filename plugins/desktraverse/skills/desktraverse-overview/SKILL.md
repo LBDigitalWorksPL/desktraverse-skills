@@ -32,6 +32,7 @@ DeskTraverse connects this chat to a computer the user owns. A small agent runs 
 | Open a file, folder, program or website for the user | `open_item` |
 | See the screen or use apps that have no files or command line | `screenshot` and `computer_control`, several actions at once with `steps` (see the screen-automation skill) |
 | Show the user where something is on their screen | `show_on_screen` (Windows) |
+| Work in one app while the user keeps using the computer | `screenshot` with `window`, `window_elements`, element actions in `computer_control` (Windows) |
 | Windows list, clipboard, a desktop notification | `list_windows`, `clipboard`, `notify` |
 
 Prefer files and commands over clicking on the screen: they are faster, exact and leave a record. Use the screen only for programs that cannot be reached any other way.
