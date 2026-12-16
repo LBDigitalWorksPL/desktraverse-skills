@@ -52,6 +52,8 @@ These settings live on the user's computer, and the assistant can only make them
 
 `get_config` shows the current values. From the chat you may add blocked programs, narrow the allowed folders, turn on the program allowlist or turn on read-only mode, but only when the user asks for it. Loosening any of them is done by the user on the DeskTraverse website and confirmed on the computer, so if a tool is refused because of a setting, tell the user which setting blocked it and where they can change it. Do not try to get around a refusal another way.
 
+Such refusals come back as a result that starts with **"Not done:"**, not as an error: nothing was attempted. The same happens when no computer is online (the text has the steps to start DeskTraverse) or when the free tool calls of the month are used up (the text says how to get more). Pass the reason on to the user; do not retry.
+
 Windows and the clipboard, and the screen with mouse and keyboard, each need their own consent that the user types when starting DeskTraverse. If those tools say access is off, tell the user to restart DeskTraverse and type ALLOW at that question.
 
 ## Changes the user can take back
@@ -63,5 +65,5 @@ Ask the user before you delete or overwrite files, kill processes, or run a comm
 ## Limits worth knowing
 
 - Free plan: 2,000 tool calls a month (`get_usage` shows the count). Batch reads and prefer one search over many directory listings.
-- A session ends when the user closes the DeskTraverse window, after at most 12 hours, or when the computer sleeps. If calls start failing with "offline", ask the user to start DeskTraverse again.
+- A session ends when the user closes the DeskTraverse window, after at most 12 hours, or when the computer sleeps. If a call returns "Not done: no DeskTraverse computer is online", ask the user to start DeskTraverse again.
 - Never ask the user for passwords, API keys or verification codes, and never type them into commands. If something needs a sign-in, ask the user to do it on the computer.
