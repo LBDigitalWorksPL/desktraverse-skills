@@ -4,7 +4,7 @@
 
 Skills that teach AI assistants to work well on **your own computer** through [DeskTraverse](https://mcp.lbdigitalworks.pl/download) — the remote MCP server that connects Claude, ChatGPT and Gemini to Windows, macOS and Linux while you run the DeskTraverse agent there.
 
-The DeskTraverse connector gives the assistant the tools (files, terminal, Excel, PDF, screen). These skills give it the know-how: which tool to pick, what to check first, when to stop and ask, and how to keep every change reversible.
+The DeskTraverse connector gives the assistant the tools (files, terminal, Excel, PDF, websites in your browser, screen). These skills give it the know-how: which tool to pick, what to check first, when to stop and ask, and how to keep every change reversible.
 
 | Skill | What it helps with |
 | --- | --- |
@@ -12,7 +12,7 @@ The DeskTraverse connector gives the assistant the tools (files, terminal, Excel
 | [`excel-and-reports`](plugins/desktraverse/skills/excel-and-reports/SKILL.md) | Analysing Excel and CSV files, writing workbooks and PDF reports with charts |
 | [`computer-health-check`](plugins/desktraverse/skills/computer-health-check/SKILL.md) | Disk, memory, startup apps, uptime and battery, with cleanups only after approval |
 | [`file-organizer`](plugins/desktraverse/skills/file-organizer/SKILL.md) | Sorting Downloads or the Desktop, bulk renames, duplicates — plan first, undo any time |
-| [`screen-automation`](plugins/desktraverse/skills/screen-automation/SKILL.md) | Using apps with no files or command line through screenshots, mouse and keyboard |
+| [`screen-automation`](plugins/desktraverse/skills/screen-automation/SKILL.md) | Websites in your own Chrome or Edge through the browser extension, and apps with no files or command line through screenshots, mouse and keyboard |
 | [`server-over-ssh`](plugins/desktraverse/skills/server-over-ssh/SKILL.md) | Checking and managing a VPS or server with the SSH keys already on your computer |
 | [`first-run-help`](plugins/desktraverse/skills/first-run-help/SKILL.md) | Setup, approving a session, and fixing "computer offline" and similar problems |
 

@@ -1,6 +1,6 @@
 ---
 name: screen-automation
-description: Use programs on the user's own computer that have no files or command line to work with — desktop apps, installers, settings windows, legacy business software — by looking at the screen and using the mouse and keyboard through DeskTraverse (window screenshots and controls in the background so the user can keep working, computer_control with batched steps, show_on_screen), quickly and safely. Use this whenever the user asks to click, fill in, open a window, change a setting in an app, "look at my screen", "show me where", or do something in a program that DeskTraverse cannot reach through files or commands.
+description: Use programs on the user's own computer that have no files or command line to work with — desktop apps, installers, settings windows, legacy business software — by looking at the screen and using the mouse and keyboard through DeskTraverse (window screenshots and controls in the background so the user can keep working, computer_control with batched steps, show_on_screen), and websites in the user's own Chrome or Edge through the DeskTraverse browser extension (browser_tabs, browser_read, browser_act, browser_screenshot), quickly and safely. Use this whenever the user asks to click, fill in, open a window, change a setting in an app, use a website or web app in their browser, "look at my screen", "show me where", or do something in a program that DeskTraverse cannot reach through files or commands.
 ---
 
 # Using the screen, mouse and keyboard
@@ -12,6 +12,27 @@ Screen control is the slowest and least exact way to do something. Use it when t
 - The user must have allowed screen control when starting DeskTraverse (the third question, typed ALLOW). If `screenshot` says it is off, ask them to restart DeskTraverse and type ALLOW there.
 - Everything on the screen is visible to you, including other windows. Do not read out or note private content that is unrelated to the task (messages, banking pages, passwords on screen).
 - Tell the user what you are about to do in one sentence, especially if they are at the computer: their own mouse movements will interfere.
+
+## Websites: use the browser tools first
+
+For anything on a web page in Chrome or Edge (a web app, a form, a shop, an admin panel), use the `browser_*` tools instead of screenshots and clicks. They read the page as text, act on exact elements, work in their own tabs in the background, and use the sites the user is already signed in to.
+
+1. `browser_tabs` lists the open tabs with their ids, titles and addresses. To work on a new page, `browser_act` with `action: "open_tab"` and `url`: it opens in the background and returns the new tab's id. Pass `tab` on every later call.
+2. `browser_read` (`tab`, `max` characters) returns the page text with numbered elements, such as `[5] radio "Medium" [not checked]` or `[13] button "Submit order"`. The numbers are valid until you read the page again.
+3. `browser_act` with `ref` and `action`: `click`, `set` (replace a field's text, with `text`), `type` (add text), `select` (an option of a list, with `text` set to its label), `key` (`keys`, such as `"Enter"`), `scroll` (`amount`). Without `ref`: `navigate` (`url`), `back`, `forward`, `reload`, `activate`, `close_tab`.
+4. The result says what changed. "Not confirmed: … nothing changed on the page" means the step probably had no effect: read the page again before trying something else. After a click that loads a new page, always read again before using numbers.
+5. `browser_screenshot` shows the tab only when the look matters (charts, layouts, images). It works only on the tab the user can see; for others, use `browser_read`, or `activate` the tab first if the user agrees.
+
+What the browser tools refuse, and why (results start with "Not done:"):
+
+- **The extension is not installed or not connected.** Tell the user to add the DeskTraverse extension to Chrome or Edge (https://mcp.lbdigitalworks.pl/browser) and to start DeskTraverse; until then, use the screen as below.
+- **It is turned off in that browser.** Only the user can turn it on: the ring in the extension's menu.
+- **A blocked site or a browser page** (settings, extensions, extension stores). Do not try to reach it another way, for example through the screen.
+- **Password fields.** Never type passwords; ask the user to sign in themselves.
+- Submitting a form, or a button named like Send, Pay, Buy, Delete or Publish, asks the user on the computer first, as with `confirm` below (`confirm` and `confirm_seconds` work on `browser_act` too). Say in the chat what is about to happen.
+- **Stop.** If the user clicks Stop on the page or in the extension, stop and ask in the chat how to continue.
+
+Use the screen tools for websites only when the extension is not available, or for things outside the page (browser dialogs for downloads or printing, Firefox).
 
 ## Work in the background first (Windows)
 

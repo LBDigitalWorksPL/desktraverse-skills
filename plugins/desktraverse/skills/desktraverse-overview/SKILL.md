@@ -1,6 +1,6 @@
 ---
 name: desktraverse-overview
-description: How to work on the user's own computer through DeskTraverse — which tool to use for files, folders, search, Excel/Word/PDF, terminal commands, running code, processes, the screen and download links, how sessions, consents and safety settings work, and how to undo changes. Use this whenever the DeskTraverse tools are available and the user wants anything done on their PC, Mac or Linux machine ("on my computer", "in my Downloads", "on my laptop", "run this on my PC", "open the file on my desktop"), even if they never say "DeskTraverse".
+description: How to work on the user's own computer through DeskTraverse — which tool to use for files, folders, search, Excel/Word/PDF, terminal commands, running code, processes, web pages in the user's own browser, the screen and download links, how sessions, consents and safety settings work, and how to undo changes. Use this whenever the DeskTraverse tools are available and the user wants anything done on their PC, Mac or Linux machine ("on my computer", "in my Downloads", "on my laptop", "run this on my PC", "open the file on my desktop"), even if they never say "DeskTraverse".
 ---
 
 # DeskTraverse: working on the user's computer
@@ -30,12 +30,13 @@ DeskTraverse connects this chat to a computer the user owns. A small agent runs 
 | Give the user a file from the computer | `share_file` (a download link valid for 15 minutes and 5 downloads) |
 | Put a file from the chat or the web onto the computer | `save_attachment` (ChatGPT attachments) or `save_url_to_file` |
 | Open a file, folder, program or website for the user | `open_item` |
+| Read or use a website in the user's own Chrome or Edge, with their sign-ins | `browser_tabs`, `browser_read`, `browser_act`, `browser_screenshot` (needs the DeskTraverse browser extension; see the screen-automation skill) |
 | See the screen or use apps that have no files or command line | `screenshot` and `computer_control`, several actions at once with `steps` (see the screen-automation skill) |
 | Show the user where something is on their screen | `show_on_screen` (Windows) |
 | Work in one app while the user keeps using the computer | `screenshot` with `window`, `window_elements`, element actions in `computer_control` (Windows) |
 | Windows list, clipboard, a desktop notification | `list_windows`, `clipboard`, `notify` |
 
-Prefer files and commands over clicking on the screen: they are faster, exact and leave a record. Use the screen only for programs that cannot be reached any other way.
+Prefer files and commands over clicking on the screen: they are faster, exact and leave a record. For websites, prefer the `browser_*` tools over screenshots and clicks. Use the screen only for programs that cannot be reached any other way.
 
 ## Long-running commands
 

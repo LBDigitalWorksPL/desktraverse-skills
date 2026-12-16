@@ -1,7 +1,7 @@
 {
   "name": "desktraverse",
-  "version": "1.1.2",
-  "description": "Work on your own Windows, macOS or Linux computer from Claude: files, Excel and PDF reports, health checks, tidying folders, screen control and servers over SSH.",
+  "version": "1.1.3",
+  "description": "Work on your own Windows, macOS or Linux computer from Claude: files, Excel and PDF reports, health checks, tidying folders, websites in your own browser, screen control and servers over SSH.",
   "author": {
     "name": "LB Digital Works",
     "email": "kontakt@lbdigitalworks.pl",
