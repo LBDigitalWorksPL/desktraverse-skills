@@ -25,6 +25,8 @@ The user can keep using the computer while you work if you work in one window in
 
 ### Read the result, not just "Done"
 
+A result that starts with **"Not done:"** means DeskTraverse did not try the step on purpose: screen access is not allowed for this session, the computer is in read-only mode, or the app, folder or command is not allowed by the user's settings. It is not a failure to retry. Tell the user the reason from the text and what they can change; do not try the same thing another way.
+
 After background steps DeskTraverse checks whether anything changed in the window. When nothing did, the result starts with **"Not confirmed"** instead of "Done". Treat that as "it probably did not work": do not repeat the same step blindly. Check with `window_elements` (values and texts are reliable) or a new window screenshot, and switch to an element action (`press`, `set_text`) if a click or typing was ignored.
 
 ### What to expect from some apps
@@ -32,6 +34,9 @@ After background steps DeskTraverse checks whether anything changed in the windo
 - **A dialog is open** (sign-in, "Save as", a warning): a window screenshot then shows the dialog instead of the main window and says so, and your clicks go to the dialog. Deal with it first, or ask the user (never type passwords).
 - **Store apps** (Calculator, Settings, Photos): background clicks on buttons are pressed through UI Automation; if there is no button at that point, the step fails and says so. Element actions work best.
 - **Chrome, Edge and Electron apps** (VS Code, Slack, Docker Desktop): `window_elements` lists the page's controls and texts; prefer them over pixels, because the window picture of these apps can lag behind. Clicks on buttons and links work even while the window is completely covered by other windows. Typing, `set_text` and scrolling are refused while it is completely covered, because the app would only run them later, all at once; ask the user to leave part of the window visible, or use the foreground.
+- **Java apps** (Swing, AWT; many business and banking tools): typing and scrolling work in the background, clicks do not, and DeskTraverse says so at once. For clicks, take a screenshot with `foreground_for` set to the app, or ask the user to click. `window_elements` shows only the title bar.
+- **Apps that draw their own interface** (Blender, games, 3D and CAD tools): screenshots are reliable, but clicks and keys sent in the background work only sometimes, and `window_elements` sees nothing inside. Use the foreground with `foreground_for` for these.
+- **Tabs in some apps** (Notepad's tab strip) ignore background clicks: use a menu item through `window_elements`, or the foreground.
 - **`open_item` says no app is set to open a file:** Windows has no program for that kind of file. Ask the user which program to use, and open that program with the file instead.
 
 Use the foreground (real mouse and keyboard) only when the background does not work in that app, for example apps that draw everything themselves or need a key combination you cannot replace with a button: take a full screenshot with `foreground_for` set to the app's name. On Windows, mouse and keyboard steps are refused without it, and with it the bar at the top tells the user that this app needs DeskTraverse in front. The foreground use lasts across later screenshots until the user clicks Stop, you take a screenshot with `window` (back to the background), or 10 minutes pass without a step. Say so in the chat too, and go back to the background as soon as you can.
@@ -68,7 +73,7 @@ To teach the user where something is, use `show_on_screen` (Windows): a circle, 
 
 ## Typing
 
-`type` sends text as typed characters in any language, including Polish letters. Click into the field first and check the cursor is there. For long text, it is often more reliable to put it on the clipboard with `clipboard` (action `write`) and paste with action `key`, `keys: "ctrl+v"` (`cmd+v` on macOS).
+`type` sends text as typed characters in any language, including Polish letters. It sends characters only, so it does not trigger an app's keyboard shortcuts: use `key` for those (`"tab"`, `"x"`, `"ctrl+s"`; combinations need the foreground). Click into the field first and check the cursor is there. For long text, it is often more reliable to put it on the clipboard with `clipboard` (action `write`) and paste with action `key`, `keys: "ctrl+v"` (`cmd+v` on macOS).
 
 ## Stop and ask
 
