@@ -9,7 +9,7 @@ Screen control is the slowest and least exact way to do something. Use it when t
 
 ## Before you start
 
-- The user must have allowed screen control when starting DeskTraverse (the third question, typed ALLOW). If `screenshot` says it is off, ask them to restart DeskTraverse and type ALLOW there.
+- The user must have allowed screen control when starting DeskTraverse (a tick box on the capsule on Windows; the third question, typed ALLOW, on macOS and Linux). If `screenshot` says it is off, ask them to start a new session with it allowed.
 - Everything on the screen is visible to you, including other windows. Do not read out or note private content that is unrelated to the task (messages, banking pages, passwords on screen).
 - Tell the user what you are about to do in one sentence, especially if they are at the computer: their own mouse movements will interfere.
 
@@ -31,7 +31,8 @@ For anything on a web page in Chrome or Edge (a web app, a form, a shop, an admi
 What the browser tools refuse, and why (results start with "Not done:"):
 
 - **The extension is not installed or not connected.** Tell the user to add the DeskTraverse extension to Chrome or Edge (https://mcp.lbdigitalworks.pl/browser) and to start DeskTraverse; until then, use the screen as below.
-- **It is turned off in that browser.** Only the user can turn it on: the ring in the extension's menu.
+- **It is turned off in that browser.** Only the user can turn it on: Turn on in the extension's menu.
+- **The user has not answered yet / did not allow this step.** The site is set to "ask each time": a question is shown on the page and in the extension's menu. Tell the user, wait, and try the same step once more only after they allowed it; never retry after a no.
 - **A blocked site, a site outside the user's allowed list, or a browser page** (settings, extensions, extension stores). Do not try to reach it another way, for example through the screen.
 - **Password fields.** Never type passwords; ask the user to sign in themselves.
 - Submitting a form, or a button named like Send, Pay, Buy, Delete or Publish, asks the user on the computer first, as with `confirm` below (`confirm` and `confirm_seconds` work on `browser_act` too). Say in the chat what is about to happen.

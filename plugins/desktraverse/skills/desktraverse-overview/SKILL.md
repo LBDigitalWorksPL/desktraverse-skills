@@ -55,7 +55,7 @@ These settings live on the user's computer, and the assistant can only make them
 
 Such refusals come back as a result that starts with **"Not done:"**, not as an error: nothing was attempted. The same happens when no computer is online (the text has the steps to start DeskTraverse) or when the free tool calls of the month are used up (the text says how to get more). Pass the reason on to the user; do not retry.
 
-Windows and the clipboard, and the screen with mouse and keyboard, each need their own consent that the user types when starting DeskTraverse. If those tools say access is off, tell the user to restart DeskTraverse and type ALLOW at that question.
+Windows and the clipboard, and the screen with mouse and keyboard, each need their own consent that the user gives when starting a session. If those tools say access is off, tell the user to end the session and start a new one with that consent: on Windows, tick the box on the DeskTraverse capsule at the top of the screen before pressing Start session; on macOS and Linux, type ALLOW at that question.
 
 ## Changes the user can take back
 
