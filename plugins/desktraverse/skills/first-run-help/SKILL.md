@@ -9,7 +9,7 @@ description: Help a person start using DeskTraverse and fix connection problems 
 
 1. Call `get_setup_instructions`. It returns the guide for this account: the install command for each system, which computers are online, and example requests.
 2. Show the text in full, keeping the numbered steps and the commands unchanged, with commands in code blocks so they can be copied.
-3. Wait. The user has to run the installer and start a session on the computer (Windows: Start session on the DeskTraverse capsule at the top of the screen; macOS and Linux: type YES in its window). Do not call other tools until they say it is running.
+3. Wait. The user has to run the installer and start a session on the computer (Windows: Start session on the DeskTraverse capsule at the top of the screen; macOS and Linux: Start session in the DeskTraverse window that opens in the browser, or YES in the terminal if it asks there). Do not call other tools until they say it is running.
 4. When they are back, try one harmless call (`get_system_info` or `list_directory` on their home folder) and then suggest two or three first tasks that fit what they said they want, for example from `get_prompts`.
 
 ## What the user sees on the computer when starting
@@ -20,7 +20,7 @@ description: Help a person start using DeskTraverse and fix connection problems 
 2. Two optional tick boxes next to it: **windows and clipboard** (needed for `list_windows` and `clipboard`) and **screen, mouse and keyboard** (needed for `screenshot` and `computer_control`).
 3. Click the capsule to open it: **Activity** lists what was done and has End session; **Access** shows the folders and apps the assistant may use, with switches for the terminal, for connections to other computers (on, ask each time, off) and for read-only mode. The capsule can be hidden with its minus button; a small tab stays at the top edge.
 
-**macOS and Linux:** a terminal window asks three questions:
+**macOS and Linux:** the terminal window stays open, and DeskTraverse opens a small window in the browser with the same capsule: Start session with the two tick boxes, what the assistant is doing (with Stop), questions before risky steps, and the Activity and Access views. During a session its Access view can only narrow access; allowing more is done before a session starts. If that window cannot open (no desktop, or started with `--console`), the terminal asks three questions instead:
 
 1. **Start this session? Type YES** — nothing works without it.
 2. **Allow windows and clipboard? Type ALLOW** (optional).
@@ -32,9 +32,9 @@ A session lasts until the user ends it (End session on the capsule, or closing t
 
 | Symptom | Likely cause | What to tell the user |
 | --- | --- | --- |
-| "No computer is online" / offline | Agent not running, window closed, computer asleep, no internet | Start DeskTraverse again (desktop shortcut or the command from `get_setup_instructions`) and start a session (Start session on the capsule; YES on macOS and Linux) |
+| "No computer is online" / offline | Agent not running, window closed, computer asleep, no internet | Start DeskTraverse again (desktop shortcut or the command from `get_setup_instructions`) and start a session (Start session on the capsule, or in the DeskTraverse window in the browser on macOS and Linux) |
 | Tools work on the wrong computer | Several computers on the account | `list_my_devices`, then name the computer in each request |
-| "Window and clipboard access is off" or "Screen … control is off" | Optional consent not given this session | End the session and start a new one with that consent (tick box on the capsule on Windows; ALLOW on macOS and Linux) |
+| "Window and clipboard access is off" or "Screen … control is off" | Optional consent not given this session | End the session and start a new one with that consent (tick box next to Start session; ALLOW when the terminal asks) |
 | "… is not in allowedCommands" / "in blockedCommands" / outside allowed folders / read-only | A safety setting the user chose | Explain which setting blocked it; the user can change it in the Access view of the capsule (Windows) or on the DeskTraverse website and confirm on the computer. The same goes for "turned the terminal off" and "connections to other computers". Do not work around it |
 | The AI app says to sign in again, or every tool fails at once | The app's sign-in expired | Reconnect DeskTraverse in the app's connector settings and sign in |
 | Windows Security or antivirus blocked a screenshot or a click | Old agent version | Update: restart DeskTraverse and accept the update offered at start |

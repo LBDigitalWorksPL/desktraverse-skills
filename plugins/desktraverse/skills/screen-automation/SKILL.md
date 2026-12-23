@@ -9,7 +9,7 @@ Screen control is the slowest and least exact way to do something. Use it when t
 
 ## Before you start
 
-- The user must have allowed screen control when starting DeskTraverse (a tick box on the capsule on Windows; the third question, typed ALLOW, on macOS and Linux). If `screenshot` says it is off, ask them to start a new session with it allowed.
+- The user must have allowed screen control when starting DeskTraverse (a tick box next to Start session; the third question, typed ALLOW, when the terminal asks). If `screenshot` says it is off, ask them to start a new session with it allowed.
 - Everything on the screen is visible to you, including other windows. Do not read out or note private content that is unrelated to the task (messages, banking pages, passwords on screen).
 - Tell the user what you are about to do in one sentence, especially if they are at the computer: their own mouse movements will interfere.
 
