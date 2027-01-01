@@ -1,6 +1,6 @@
 ---
 name: first-run-help
-description: Help a person start using DeskTraverse and fix connection problems — install and start the agent on Windows, macOS or Linux, approve the session, connect a second computer, and diagnose "computer offline", "no tools", sign-in failures, antivirus warnings, consents for windows and screen, and plan limits. Use this whenever the user has just connected DeskTraverse, says hello, asks what DeskTraverse can do or how to set it up, or when DeskTraverse tools fail with offline, not signed in, access off or limit messages.
+description: Help a person start using DeskTraverse and fix connection problems — install and start the agent on Windows, macOS or Linux, approve the session, connect a second computer, and diagnose "computer offline", "no tools", sign-in failures, antivirus warnings, consents for windows and screen, the browser extension, and plan limits. Use this whenever the user has just connected DeskTraverse, says hello, asks what DeskTraverse can do or how to set it up, or when DeskTraverse tools fail with offline, not signed in, access off or limit messages.
 ---
 
 # Getting DeskTraverse working
@@ -28,6 +28,16 @@ description: Help a person start using DeskTraverse and fix connection problems 
 
 A session lasts until the user ends it (End session on the capsule, or closing the window on macOS and Linux), the computer sleeps, or 12 hours pass. Settings changed on the website (allowed folders, allowed or blocked programs, read-only mode) are shown on the computer at the next start and apply only after the user confirms them there. On Windows the user can also change them directly in the Access view of the capsule.
 
+## The browser extension (optional)
+
+For websites in the user's own Chrome or Edge. Give these steps in order when they want it, or when a browser tool says the extension is missing or off:
+
+1. DeskTraverse must be installed on the same computer and started once.
+2. Open https://mcp.lbdigitalworks.pl/browser and press Add to Chrome (in Edge the same page works, with Get).
+3. Pin it: puzzle-piece icon in the toolbar, then the pin next to DeskTraverse.
+4. Click the DeskTraverse icon, press **Turn on** and allow access to websites when the browser asks. It is off until then.
+5. Start the session with both boxes ticked: **Also: window titles and the clipboard** (needed to list tabs) and **Also: see the screen, use the mouse and keyboard** (needed to read pages, click and type). If a session is already running without them, end it and start a new one.
+
 ## Problems and fixes
 
 | Symptom | Likely cause | What to tell the user |
@@ -38,7 +48,8 @@ A session lasts until the user ends it (End session on the capsule, or closing t
 | "… is not in allowedCommands" / "in blockedCommands" / outside allowed folders / read-only | A safety setting the user chose | Explain which setting blocked it; the user can change it in the Access view of the capsule (Windows) or on the DeskTraverse website and confirm on the computer. The same goes for "turned the terminal off" and "connections to other computers". Do not work around it |
 | The AI app says to sign in again, or every tool fails at once | The app's sign-in expired | Reconnect DeskTraverse in the app's connector settings and sign in |
 | Windows Security or antivirus blocked a screenshot or a click | Old agent version | Update: restart DeskTraverse and accept the update offered at start |
-| "Free plan limit reached" | 2,000 tool calls this month used (`get_usage`) | Upgrade on the DeskTraverse website, or wait for next month |
+| The free tool calls are used up | 2,000 tool calls this month used (`get_usage`) | They renew on the 1st of next month, or upgrade on the DeskTraverse website |
+| On macOS or Linux nothing opens after installing | The installer does not start DeskTraverse there | Run `~/.local/bin/desktraverse` in a terminal and keep it open |
 
 If none of these fit, ask the user for the last lines shown in the DeskTraverse window on the computer and the exact error from the tool, and point them to https://mcp.lbdigitalworks.pl/support.
 
